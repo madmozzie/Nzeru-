@@ -299,3 +299,127 @@ option {
     color: white;
   }
 }
+
+/* Accessibility: consistent, visible keyboard focus and skip link. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+:root {
+  --focus: #b5651d;
+  --paper-muted: #f3ede1;
+  --status-green: #1f6756;
+  --status-amber: #7a5317;
+  --status-red: #8c3b33;
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: 999px;
+    background: var(--ink);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Honest status for resources that do not exist yet: not a button. */
+  .status-unavailable {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .text-link {
+    font-weight: 600;
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .choice-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .choice-option:hover {
+    border-color: var(--accent);
+  }
+
+  .choice-option:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(31, 103, 86, 0.08);
+  }
+
+  .choice-option:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .choice-option input {
+    margin-top: 0.3rem;
+    height: 1.05rem;
+    width: 1.05rem;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+  }
+}
+
+/* Printable on-site resources (checklist, template, worksheet). */
+@media print {
+  header,
+  footer,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: white !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet a {
+    text-decoration: underline;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  textarea {
+    border: 1px solid #999 !important;
+  }
+}
