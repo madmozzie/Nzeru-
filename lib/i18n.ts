@@ -1,14 +1,17 @@
 import { cookies } from "next/headers";
 
-export type Locale = "pt" | "en";
+import { LOCALE_COOKIE, normaliseLocale, type Locale } from "@/lib/locale";
 
-export const LOCALE_COOKIE = "nzeru-lang";
+export { LOCALE_COOKIE, type Locale } from "@/lib/locale";
 
+/**
+ * The selected language is stored in a first-party cookie (set by
+ * /api/locale) so that every server-rendered page, including direct visits
+ * and refreshes, renders in the same language and sets <html lang>.
+ */
 export async function getLocale(): Promise<Locale> {
   const cookieStore = await cookies();
-  const locale = cookieStore.get(LOCALE_COOKIE)?.value;
-
-  return locale === "en" ? "en" : "pt";
+  return normaliseLocale(cookieStore.get(LOCALE_COOKIE)?.value);
 }
 
 export const shellCopy = {
@@ -17,7 +20,7 @@ export const shellCopy = {
     footerTagline:
       "Aprender, usar, verificar e governar IA com responsabilidade.",
     footerDescription:
-      "Uma plataforma aberta para estudantes, docentes, pesquisadores e instituições que querem usar IA com mais clareza e integridade.",
+      "Uma plataforma aberta para estudantes, docentes, investigadores e instituições que querem usar IA com mais clareza e integridade.",
     footerStart: "Começar",
     footerPractice: "Prática",
     footerIntegrity: "Integridade",
@@ -36,6 +39,8 @@ export const shellCopy = {
     ],
     langLabel: "Idioma",
     menu: "Menu",
+    mainNavLabel: "Navegação principal",
+    skipLink: "Saltar para o conteúdo",
   },
   en: {
     platformLabel: "Academic AI platform",
@@ -61,5 +66,7 @@ export const shellCopy = {
     ],
     langLabel: "Language",
     menu: "Menu",
+    mainNavLabel: "Main navigation",
+    skipLink: "Skip to content",
   },
 } as const;
